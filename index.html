@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grading Dashboard</title>
+</head>
+<body>
+    <h2>Student Grading Dashboard</h2>
+    <input type="text" id="studentName" placeholder="Enter student name">
+    <input type="number" id="studentScore" placeholder="Enter score (0–100)">
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="showTopScorers()">Show Top Scorers</button>
+
+    <h3>All Students</h3>
+    <div id="studentList"></div>
+
+    <h3>Top Scorers (A or B)</h3>
+    <div id="topScorersList"></div>
+
+    <script>
+        const students = [];
+
+        const getGrade = (score) => {
+            if (score >= 90) return 'A';
+            if (score >= 80) return 'B';
+            if (score >= 70) return 'C';
+            if (score >= 60) return 'D';
+            return 'F';
+        };
+
+        function addStudent() {
+            const nameInput = document.getElementById("studentName").value;
+            const scoreInput = parseInt(document.getElementById("studentScore").value);
+
+            if (!nameInput || isNaN(scoreInput)) {
+                alert("Please enter valid name and score.");
+                return;
+            }
+
+            const student = {
+                name: nameInput.toUpperCase().slice(0, 10),
+                score: scoreInput
+            };
+
+            students.push(student);
+            displayStudents();
+        }
+
+        function displayStudents() {
+            const list = students.map(s => `${s.name} - ${s.score} - ${getGrade(s.score)}`);
+            document.getElementById("studentList").innerHTML = list.join("<br>");
+        }
+
+        function showTopScorers() {
+            const top = students.filter(s => ['A', 'B'].includes(getGrade(s.score)));
+            const topList = top.map(s => `${s.name} - ${s.score} - ${getGrade(s.score)}`);
+            document.getElementById("topScorersList").innerHTML = topList.join("<br>");
+        }
+    </script>
+</body>
+</html>
